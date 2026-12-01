@@ -1,0 +1,14 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Match requests made by the browser, not internal index or error lookups.
+RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]" [NC]
+RewriteRule ^index\.html$ / [R=301,L,NC]
+
+RewriteCond %{THE_REQUEST} "\s/+404\.html[?\s]" [NC]
+RewriteRule ^404\.html$ /404 [R=301,L,NC]
+
+# Generate an actual 404 at the clean error URL.
+RewriteRule ^404/?$ - [R=404,L]
